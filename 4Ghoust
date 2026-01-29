@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 🖤</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Orbitron:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #2b0018 0%, #050005 60%);
+      color: #f2e9ec;
+      font-family: 'Playfair Display', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 620px;
+      padding: 42px 32px;
+      background: rgba(10, 0, 8, 0.6);
+      border: 1px solid rgba(255, 200, 220, 0.15);
+      box-shadow:
+        0 0 25px rgba(255, 0, 120, 0.15),
+        inset 0 0 40px rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      font-size: 1.9em;
+      color: #ffd6e8;
+      text-shadow: 0 0 6px rgba(255, 120, 180, 0.6);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-style: italic;
+      opacity: 0.85;
+      margin-bottom: 34px;
+    }
+
+    .haiku {
+      display: none;
+      margin: 36px 0;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 200, 220, 0.15);
+      animation: fadeIn 1.6s ease forwards;
+    }
+
+    .day {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75em;
+      letter-spacing: 1.5px;
+      color: #ff9fc9;
+      margin-bottom: 12px;
+    }
+
+    .text {
+      white-space: pre-line;
+      line-height: 1.8;
+      font-size: 1.2em;
+    }
+
+    #final-line {
+      display: none;
+      margin-top: 40px;
+      font-style: italic;
+      color: #ffb6d9;
+      opacity: 0.9;
+      animation: fadeIn 2s ease forwards;
+    }
+
+    footer {
+      margin-top: 42px;
+      font-size: 0.7em;
+      opacity: 0.45;
+    }
+
+    /* Cursor glow */
+    .glow {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: rgba(255, 120, 180, 0.35);
+      box-shadow: 0 0 18px rgba(255, 120, 180, 0.8);
+      transform: translate(-50%, -50%);
+    }
+
+    /* Audio toggle */
+    #audio-toggle {
+      position: fixed;
+      bottom: 14px;
+      right: 16px;
+      font-size: 0.9em;
+      opacity: 0.6;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 36px 24px;
+      }
+      .text {
+        font-size: 1.25em;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Will you be my Valentine?</h1>
+    <div class="subtitle">A haiku a day, unfolding slowly.</div>
+
+    <!-- HAIRKU SEQUENCE: YOU CONTROL ORDER -->
+    <div class="The day breaks when you
+Wake up from dream and stasis 
+You are the sunlight
+"><div class="day">DAY 1</div><div class="text">your haiku here</div></div>
+    <div class="I sweat with you most
+Can you let me drown in it
+No air just sweet trust"><div class="day">DAY 2</div><div class="text">your haiku here</div></div>
+    <div class="I’d say I don’t think
+About you while I daydream
+It would be a lie"><div class="day">DAY 3</div><div class="text">your haiku here</div></div>
+    <div class="Where are my headphones
+In my bag,In my coat, Fuck!
+Here in my hand. Fuck!"><div class="day">DAY 4</div><div class="text">your haiku here</div></div>
+    <div class="I crave your smell and
+Taste lingers after you go
+Rinse repeat rinse re–"><div class="day">DAY 5</div><div class="text">your haiku here</div></div>
+    <div class="Princess thickiana
+Particular, rare, rare,breed 
+Best served warm over face"><div class="day">DAY 6</div><div class="text">your haiku here</div></div>
+    <div class="It was me back then
+In that one place and one time
+You still feel the same "><div class="day">DAY 7</div><div class="text">your haiku here</div></div>
+
+    <div id="final-line">
+      This was always leading here.
+    </div>
+
+    <footer>🖤</footer>
+  </div>
+
+  <!-- Cursor Glow -->
+  <div class="glow"></div>
+
+
+  <script>
+    // Hidden message (inspect element)
+    console.log("If you found this, you were always meant to.");
+
+    // Reveal logic
+    const startDate = new Date("2026-02-09"); // CHANGE THIS
+    const today = new Date();
+    const dayDiff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24)) + 1;
+
+    const haikus = document.querySelectorAll(".haiku");
+    haikus.forEach((h, i) => {
+      if (i < dayDiff) h.style.display = "block";
+    });
+
+    if (dayDiff >= 7) {
+      document.getElementById("final-line").style.display = "block";
+    }
+
+    // Cursor glow
+    const glow = document.querySelector(".glow");
+    document.addEventListener("mousemove", e => {
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+    });
+    });
+  </script>
+</body>
+</html>
